@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA // SPRINT STUDIO — Luxury Tactical HUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #09090b;
+      --bg-shell: #0e0e11;
+      --bg-panel: #131317;
+      --bg-card: #18181d;
+      --bg-card-hover: #1e1e25;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-gold: rgba(212, 175, 106, 0.35);
+      --gold-primary: #d4af6a;
+      --gold-bright: #ebd096;
+      --gold-dim: rgba(212, 175, 106, 0.14);
+      --crimson: #e05a6d;
+      --crimson-bg: rgba(224, 90, 109, 0.14);
+      --emerald: #4ade80;
+      --text-main: #f4f4f6;
+      --text-muted: #8e8e9a;
+      --text-faint: #565661;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-luxury: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 106, 0.06), transparent 55%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .hud-shell {
+      width: 100%;
+      max-width: 1620px;
+      background: var(--bg-shell);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: var(--shadow-luxury);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TOP COMMAND BAR */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: var(--gold-dim);
+      display: grid;
+      place-items: center;
+      color: var(--gold-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(212, 175, 106, 0.18);
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-main);
+    }
+
+    .brand-title span {
+      color: var(--gold-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .live-clock-box {
+      padding-left: 24px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .live-clock {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .live-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      color: var(--emerald);
+      margin-top: 2px;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-hud {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-hud:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary), #b68d46);
+      color: #09090b;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(212, 175, 106, 0.25);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: #09090b;
+      transform: translateY(-1px);
+    }
+
+    /* BENTO WORKSPACE */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr 310px;
+      gap: 16px;
+      padding: 18px;
+      flex: 1;
+    }
+
+    .column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-main);
+    }
+
+    .panel-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* CHRONOGRAPH RING */
+    .chrono-wrap {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      margin: 6px auto 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .chrono-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.06);
+      stroke-width: 8;
+    }
+
+    .ring-ticks {
+      fill: none;
+      stroke: rgba(212, 175, 106, 0.22);
+      stroke-width: 3;
+      stroke-dasharray: 2 9.4;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--gold-primary);
+      stroke-width: 8;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 106, 0.55));
+      transition: stroke-dashoffset 0.35s linear;
+    }
+
+    .chrono-center {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .chrono-time {
+      font-family: var(--font-mono);
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .chrono-phase {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-primary);
+      margin-top: 4px;
+    }
+
+    .chrono-streak {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .preset-pills {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .pill.active, .pill:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-primary);
+      background: var(--gold-dim);
+    }
+
+    .chrono-controls {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .chrono-controls .btn-hud {
+      justify-content: center;
+      padding: 9px 8px;
+    }
+
+    /* AMBIENT SOUNDSCAPE (WEB AUDIO SYNTH) */
+    .sound-row {
+      margin-bottom: 12px;
+    }
+
+    .sound-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      box-shadow: 0 0 8px rgba(212, 175, 106, 0.6);
+      cursor: pointer;
+    }
+
+    .visualizer-bars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 28px;
+      padding: 6px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      margin-top: 6px;
+      gap: 3px;
+    }
+
+    .v-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--gold-primary);
+      opacity: 0.45;
+      border-radius: 2px;
+      transition: height 0.15s ease;
+    }
+
+    /* CENTER KANBAN BOARD */
+    .kanban-panel {
+      flex: 1;
+    }
+
+    .kanban-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+
+    .k-col {
+      background: rgba(10, 10, 13, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 480px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .k-col.drag-over {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 106, 0.04);
+    }
+
+    .k-col-active {
+      border-top: 2px solid var(--gold-primary);
+    }
+
+    .k-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    .k-col-head span.num {
+      color: var(--gold-primary);
+      margin-right: 6px;
+    }
+
+    .k-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: grab;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .task-card:hover {
+      border-color: var(--border-gold);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .task-card.dragging {
+      opacity: 0.45;
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .badge-priority {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      border-radius: 5px;
+    }
+
+    .prio-CRITICAL {
+      background: var(--crimson-bg);
+      color: var(--crimson);
+      border: 1px solid rgba(224, 90, 109, 0.3);
+    }
+
+    .prio-ACTIVE {
+      background: var(--gold-dim);
+      color: var(--gold-primary);
+      border: 1px solid var(--border-gold);
+    }
+
+    .prio-DEFERRED {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .task-delete {
+      background: none;
+      border: none;
+      color: var(--text-faint);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 4px;
+    }
+
+    .task-delete:hover {
+      color: var(--crimson);
+    }
+
+    .task-title {
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .task-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .task-tag {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-add-intent {
+      margin-top: 10px;
+      width: 100%;
+      background: transparent;
+      border: 1px dashed var(--border-gold);
+      color: var(--gold-primary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      padding: 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-add-intent:hover {
+      background: var(--gold-dim);
+    }
+
+    /* RIGHT RAIL: EXAM RADAR, FLOW METRIC & TELEMETRY */
+    .radar-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .radar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      margin-bottom: 8px;
+    }
+
+    .radar-time {
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .radar-bar-bg {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .radar-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-primary), var(--gold-bright));
+      border-radius: 4px;
+    }
+
+    .radar-sub {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tele-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .tele-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 22px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .modal-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-primary);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 1180px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .kanban-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand">
+          <div class="brand-emblem">A</div>
+          <div>
+            <div class="brand-title">AURA <span>//</span> SPRINT STUDIO</div>
+            <div class="brand-sub">VER. 2.1 // AUTONOMOUS WORKSPACE</div>
+          </div>
+        </div>
+        <div class="live-clock-box">
+          <div class="live-clock" id="liveClock">00:00:00</div>
+          <div class="live-status"><span class="pulse-dot"></span><span id="hudStatusText">STANDBY READY</span></div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn-hud" id="btnAddRadar">+ RADAR</button>
+        <button class="btn-hud" id="btnExport">EXPORT JSON</button>
+        <label class="btn-hud" style="cursor:pointer;">
+          IMPORT JSON
+          <input type="file" id="importFile" accept=".json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <!-- MAIN BENTO GRID -->
+    <main class="bento-grid">
+      <!-- LEFT RAIL -->
+      <div class="column-stack">
+        <!-- CHRONOGRAPH ENGINE -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">SPRINT & CHRONOGRAPH ENGINE</div>
+              <div class="panel-sub">Precision deep-work timer [Space]</div>
+            </div>
+          </div>
+
+          <div class="chrono-wrap">
+            <svg class="chrono-svg" viewBox="0 0 220 220">
+              <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+              <circle class="ring-ticks" cx="110" cy="110" r="85"></circle>
+              <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96"
+                stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="chrono-center">
+              <div class="chrono-time" id="timerDisplay">25:00</div>
+              <div class="chrono-phase" id="timerPhase">FOCUS SPRINT // PHASE 01</div>
+              <div class="chrono-streak">STREAK: <span id="streakCount">04</span></div>
+            </div>
+          </div>
+
+          <div class="preset-pills">
+            <button class="pill active" data-mins="25">25M</button>
+            <button class="pill" data-mins="50">50M</button>
+            <button class="pill" data-mins="10">10M BREAK</button>
+          </div>
+
+          <div class="chrono-controls">
+            <button class="btn-hud btn-gold" id="btnStart">▶ START</button>
+            <button class="btn-hud" id="btnPause">❚❚ PAUSE</button>
+            <button class="btn-hud" id="btnReset">↻ RESET</button>
+          </div>
+        </section>
+
+        <!-- AMBIENT SOUNDSCAPE -->
+        <section class="panel" style="flex:1;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">AMBIENT SOUNDSCAPE</div>
+              <div class="panel-sub">Real-time Web Audio synthesizer</div>
+            </div>
+            <button class="btn-hud" id="btnAudioToggle" style="padding:4px 9px;font-size:0.65rem;">AUDIO OFF</button>
+          </div>
+
+          <div class="sound-row">
+            <div class="sound-label-line"><span>DEEP RAIN</span><span id="valRain">0%</span></div>
+            <input type="range" id="sliderRain" min="0" max="100" value="0" />
+          </div>
+
+          <div class="sound-row">
+            <div class="sound-label-line"><span>ANALOG BROWN</span><span id="valBrown">0%</span></div>
+            <input type="range" id="sliderBrown" min="0" max="100" value="0" />
+          </div>
+
+          <div class="sound-row">
+            <div class="sound-label-line"><span>SUB-BASS DRONE</span><span id="valDrone">0%</span></div>
+            <input type="range" id="sliderDrone" min="0" max="100" value="0" />
+          </div>
+
+          <div class="visualizer-bars" id="visualizerBars"></div>
+        </section>
+      </div>
+
+      <!-- CENTER KANBAN -->
+      <section class="panel kanban-panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">THE CURATED KANBAN</div>
+            <div class="panel-sub">Drag & drop tactical execution board [Press N to add]</div>
+          </div>
+          <select class="btn-hud" id="filterTag">
+            <option value="ALL">FILTER: ALL TAGS</option>
+            <option value="CHEM">CHEM</option>
+            <option value="PHYS">PHYS</option>
+            <option value="CODE">CODE</option>
+            <option value="EDIT">EDIT</option>
+          </select>
+        </div>
+
+        <div class="kanban-columns">
+          <!-- BACKLOG -->
+          <div class="k-col" data-status="backlog">
+            <div class="k-col-head">
+              <div><span class="num">01 /</span>BACKLOG</div>
+              <span id="count-backlog">0</span>
+            </div>
+            <div class="k-list" id="list-backlog"></div>
+            <button class="btn-add-intent" onclick="openTaskModal('backlog')">+ ADD INTENT</button>
+          </div>
+
+          <!-- IN PROGRESS -->
+          <div class="k-col k-col-active" data-status="progress">
+            <div class="k-col-head">
+              <div><span class="num">02 /</span>IN PROGRESS</div>
+              <span id="count-progress">0</span>
+            </div>
+            <div class="k-list" id="list-progress"></div>
+            <button class="btn-add-intent" onclick="openTaskModal('progress')">+ ADD INTENT</button>
+          </div>
+
+          <!-- CLEARED -->
+          <div class="k-col" data-status="cleared">
+            <div class="k-col-head">
+              <div><span class="num">03 /</span>CLEARED</div>
+              <span id="count-cleared">0</span>
+            </div>
+            <div class="k-list" id="list-cleared"></div>
+            <button class="btn-add-intent" onclick="openTaskModal('cleared')">+ ADD INTENT</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT RAIL -->
+      <div class="column-stack">
+        <!-- EXAM RADAR -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">EXAM RADAR & MILESTONES</div>
+              <div class="panel-sub">Live countdown chronometers</div>
+            </div>
+          </div>
+          <div id="radarList"></div>
+        </section>
+
+        <!-- FLOW METRIC SVG CHART -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">FLOW METRIC</div>
+              <div class="panel-sub">7-day deep work velocity</div>
+            </div>
+            <span class="pill active">VELOCITY</span>
+          </div>
+          <svg viewBox="0 0 260 110" style="width:100%;height:110px;overflow:visible;">
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d4af6a" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#d4af6a" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="20" x2="260" y2="20" stroke="rgba(255,255,255,0.05)" />
+            <line x1="0" y1="55" x2="260" y2="55" stroke="rgba(255,255,255,0.05)" />
+            <line x1="0" y1="90" x2="260" y2="90" stroke="rgba(255,255,255,0.05)" />
+            <path d="M 10 82 Q 45 45, 75 72 T 140 48 T 205 26 T 250 38 L 250 95 L 10 95 Z" fill="url(#goldGrad)" />
+            <path d="M 10 82 Q 45 45, 75 72 T 140 48 T 205 26 T 250 38" fill="none" stroke="#d4af6a" stroke-width="2.2" />
+            <circle cx="205" cy="26" r="4" fill="#ebd096" />
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.6rem;color:var(--text-muted);margin-top:4px;">
+            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+          </div>
+        </section>
+
+        <!-- QUICK TELEMETRY -->
+        <section class="panel" style="flex:1;justify-content:space-between;">
+          <div class="panel-header">
+            <div class="panel-title">QUICK TELEMETRY</div>
+          </div>
+          <div class="telemetry-grid">
+            <div class="tele-box">
+              <div class="tele-val" id="teleEfficiency">92%</div>
+              <div class="tele-lbl">EFFICIENCY</div>
+            </div>
+            <div class="tele-box">
+              <div class="tele-val" id="teleHours">12.5h</div>
+              <div class="tele-lbl">FOCUS HRS</div>
+            </div>
+            <div class="tele-box">
+              <div class="tele-val" id="teleCleared">0</div>
+              <div class="tele-lbl">CLEARED</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD TASK MODAL -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-card">
+      <h3>NEW TACTICAL INTENT</h3>
+      <div class="form-group">
+        <label>DIRECTIVE TITLE</label>
+        <input type="text" id="taskTitleInput" placeholder="e.g., Atomic Structure Quantum Numbers" />
+      </div>
+      <div class="form-group">
+        <label>PRIORITY LEVEL</label>
+        <select id="taskPrioInput">
+          <option value="CRITICAL">CRITICAL</option>
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="DEFERRED">DEFERRED</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>DOMAIN TAG</label>
+        <select id="taskTagInput">
+          <option value="CHEM">CHEM</option>
+          <option value="PHYS">PHYS</option>
+          <option value="CODE">CODE</option>
+          <option value="EDIT">EDIT</option>
+        </select>
+      </div>
+      <input type="hidden" id="taskStatusInput" value="backlog" />
+      <div class="modal-actions">
+        <button class="btn-hud" onclick="closeTaskModal()">CANCEL</button>
+        <button class="btn-hud btn-gold" onclick="saveTask()">DEPLOY</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= STATE & STORAGE ================= */
+    const STORAGE_KEY = 'aura_sprint_studio_v1';
+    const defaultState = {
+      streak: 4,
+      focusMinutes: 750,
+      tasks: [
+        { id: 't1', title: 'Chemical Bonding & VSEPR High-Yield Review', prio: 'CRITICAL', tag: 'CHEM', status: 'backlog', progress: 35 },
+        { id: 't2', title: 'Build Aura Sprint Studio GitHub Repo', prio: 'ACTIVE', tag: 'CODE', status: 'progress', progress: 65 },
+        { id: 't3', title: 'Kinematics Projectile Vector Sheet', prio: 'DEFERRED', tag: 'PHYS', status: 'backlog', progress: 20 },
+        { id: 't4', title: 'Sync Kdenlive Beat Markers for Edit', prio: 'ACTIVE', tag: 'EDIT', status: 'cleared', progress: 100 }
+      ],
+      radars: [
+        { id: 'r1', title: 'CHEMISTRY THEORY', target: Date.now() + 14 * 3600 * 1000 },
+        { id: 'r2', title: 'PHYSICS KINEMATICS', target: Date.now() + 108 * 3600 * 1000 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultState;
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    /* ================= LIVE CLOCK & RADAR ================= */
+    function updateClockAndRadar() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toTimeString().split(' ')[0];
+
+      const radarContainer = document.getElementById('radarList');
+      radarContainer.innerHTML = state.radars.map(r => {
+        const diff = Math.max(0, r.target - Date.now());
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const days = Math.floor(hrs / 24);
+        const display = days > 0 ? `${String(days).padStart(2,'0')}D ${String(hrs % 24).padStart(2,'0')}H` : `${String(hrs).padStart(2,'0')}H ${String(mins).padStart(2,'0')}M`;
+        const pct = Math.max(8, Math.min(95, 100 - (hrs / 120) * 100));
+        return `
+          <div class="radar-item">
+            <div class="radar-top">
+              <span>${r.title}</span>
+              <span class="radar-time">// ${display}</span>
+            </div>
+            <div class="radar-bar-bg"><div class="radar-bar-fill" style="width:${pct}%"></div></div>
+            <div class="radar-sub"><span>Countdown Progress</span><span>${display}</span></div>
+          </div>
+        `;
+      }).join('');
+    }
+    setInterval(updateClockAndRadar, 1000);
+    updateClockAndRadar();
+
+    document.getElementById('btnAddRadar').addEventListener('click', () => {
+      const name = prompt('Exam or Milestone Name (e.g., MATH UNIT TEST):');
+      if (!name) return;
+      const hrs = parseFloat(prompt('Hours from now (e.g., 48):', '48'));
+      if (isNaN(hrs)) return;
+      state.radars.push({ id: 'r' + Date.now(), title: name.toUpperCase(), target: Date.now() + hrs * 3600000 });
+      saveState();
+      updateClockAndRadar();
+    });
+
+    /* ================= CHRONOGRAPH TIMER ================= */
+    let totalSeconds = 25 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    const circumference = 2 * Math.PI * 96;
+
+    function renderTimer() {
+      const m = Math.floor(remainingSeconds / 60);
+      const s = remainingSeconds % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      const offset = circumference * (1 - remainingSeconds / totalSeconds);
+      document.getElementById('ringProgress').style.strokeDashoffset = offset;
+      document.getElementById('streakCount').textContent = String(state.streak).padStart(2, '0');
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      document.getElementById('hudStatusText').textContent = 'ACTIVE SPRINT';
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          state.streak++;
+          state.focusMinutes += Math.round(totalSeconds / 60);
+          saveState();
+          renderTimer();
+          renderKanban();
+          document.getElementById('hudStatusText').textContent = 'SPRINT COMPLETE';
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('hudStatusText').textContent = 'SPRINT PAUSED';
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = totalSeconds;
+      document.getElementById('hudStatusText').textContent = 'STANDBY READY';
+      renderTimer();
+    }
+
+    document.getElementById('btnStart').addEventListener('click', startTimer);
+    document.getElementById('btnPause').addEventListener('click', pauseTimer);
+    document.getElementById('btnReset').addEventListener('click', resetTimer);
+
+    document.querySelectorAll('.pill[data-mins]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill[data-mins]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        totalSeconds = parseInt(btn.dataset.mins, 10) * 60;
+        resetTimer();
+      });
+    });
+
+    /* ================= KANBAN & DRAG-DROP ================= */
+    function renderKanban() {
+      const filter = document.getElementById('filterTag').value;
+      ['backlog', 'progress', 'cleared'].forEach(status => {
+        const list = document.getElementById(`list-${status}`);
+        const items = state.tasks.filter(t => t.status === status && (filter === 'ALL' || t.tag === filter));
+        document.getElementById(`count-${status}`).textContent = items.length;
+        list.innerHTML = items.map(t => `
+          <div class="task-card" draggable="true" data-id="${t.id}">
+            <div class="task-top">
+              <span class="badge-priority prio-${t.prio}">${t.prio} // ${t.tag}</span>
+              <button class="task-delete" onclick="deleteTask('${t.id}')">✕</button>
+            </div>
+            <div class="task-title">${t.title}</div>
+            <div class="task-foot">
+              <span class="task-tag">${t.tag}</span>
+              <span>${status === 'cleared' ? '100%' : t.progress + '%'}</span>
+            </div>
+          </div>
+        `).join('');
+      });
+
+      // Telemetry update
+      const clearedCount = state.tasks.filter(t => t.status === 'cleared').length;
+      const totalCount = state.tasks.length || 1;
+      document.getElementById('teleCleared').textContent = clearedCount;
+      document.getElementById('teleHours').textContent = (state.focusMinutes / 60).toFixed(1) + 'h';
+      document.getElementById('teleEfficiency').textContent = Math.round((clearedCount / totalCount) * 100) + '%';
+
+      bindDragEvents();
+    }
+
+    function bindDragEvents() {
+      document.querySelectorAll('.task-card').forEach(card => {
+        card.addEventListener('dragstart', e => {
+          card.classList.add('dragging');
+          e.dataTransfer.setData('text/plain', card.dataset.id);
+        });
+        card.addEventListener('dragend', () => card.classList.remove('dragging'));
+      });
+
+      document.querySelectorAll('.k-col').forEach(col => {
+        col.addEventListener('dragover', e => {
+          e.preventDefault();
+          col.classList.add('drag-over');
+        });
+        col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+        col.addEventListener('drop', e => {
+          e.preventDefault();
+          col.classList.remove('drag-over');
+          const id = e.dataTransfer.getData('text/plain');
+          const task = state.tasks.find(t => t.id === id);
+          if (task) {
+            task.status = col.dataset.status;
+            if (task.status === 'cleared') task.progress = 100;
+            saveState();
+            renderKanban();
+          }
+        });
+      });
+    }
+
+    function openTaskModal(status) {
+      document.getElementById('taskStatusInput').value = status;
+      document.getElementById('taskTitleInput').value = '';
+      document.getElementById('taskModal').classList.add('open');
+      document.getElementById('taskTitleInput').focus();
+    }
+
+    function closeTaskModal() {
+      document.getElementById('taskModal').classList.remove('open');
+    }
+
+    function saveTask() {
+      const title = document.getElementById('taskTitleInput').value.trim();
+      if (!title) return;
+      state.tasks.push({
+        id: 't' + Date.now(),
+        title,
+        prio: document.getElementById('taskPrioInput').value,
+        tag: document.getElementById('taskTagInput').value,
+        status: document.getElementById('taskStatusInput').value,
+        progress: 15
+      });
+      saveState();
+      closeTaskModal();
+      renderKanban();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState();
+      renderKanban();
+    }
+
+    document.getElementById('filterTag').addEventListener('change', renderKanban);
+
+    /* ================= WEB AUDIO AMBIENT SYNTH ================= */
+    let audioCtx = null, rainGain = null, brownGain = null, droneGain = null, audioActive = false;
+
+    const barsContainer = document.getElementById('visualizerBars');
+    for (let i = 0; i < 28; i++) {
+      const b = document.createElement('div');
+      b.className = 'v-bar';
+      barsContainer.appendChild(b);
+    }
+
+    function initAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        output[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = output[i];
+        output[i] *= 3.5;
+      }
+
+      // Brown noise
+      const brownSource = audioCtx.createBufferSource();
+      brownSource.buffer = noiseBuffer;
+      brownSource.loop = true;
+      brownGain = audioCtx.createGain();
+      brownGain.gain.value = 0;
+      brownSource.connect(brownGain).connect(audioCtx.destination);
+      brownSource.start();
+
+      // Rain filtered noise
+      const rainSource = audioCtx.createBufferSource();
+      rainSource.buffer = noiseBuffer;
+      rainSource.loop = true;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1100;
+      rainGain = audioCtx.createGain();
+      rainGain.gain.value = 0;
+      rainSource.connect(filter).connect(rainGain).connect(audioCtx.destination);
+      rainSource.start();
+
+      // Sub-bass drone
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = 65;
+      droneGain = audioCtx.createGain();
+      droneGain.gain.value = 0;
+      osc.connect(droneGain).connect(audioCtx.destination);
+      osc.start();
+    }
+
+    document.getElementById('btnAudioToggle').addEventListener('click', () => {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      audioActive = !audioActive;
+      document.getElementById('btnAudioToggle').textContent = audioActive ? 'AUDIO LIVE' : 'AUDIO OFF';
+      updateAudioLevels();
+    });
+
+    function updateAudioLevels() {
+      const r = document.getElementById('sliderRain').value;
+      const b = document.getElementById('sliderBrown').value;
+      const d = document.getElementById('sliderDrone').value;
+      document.getElementById('valRain').textContent = r + '%';
+      document.getElementById('valBrown').textContent = b + '%';
+      document.getElementById('valDrone').textContent = d + '%';
+      if (!audioCtx) return;
+      const mult = audioActive ? 1 : 0;
+      rainGain.gain.value = (r / 100) * 0.25 * mult;
+      brownGain.gain.value = (b / 100) * 0.22 * mult;
+      droneGain.gain.value = (d / 100) * 0.12 * mult;
+    }
+
+    ['sliderRain', 'sliderBrown', 'sliderDrone'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateAudioLevels);
+    });
+
+    setInterval(() => {
+      const intensity = audioActive ? (parseInt(sliderRain.value) + parseInt(sliderBrown.value) + parseInt(sliderDrone.value)) / 300 : 0;
+      document.querySelectorAll('.v-bar').forEach(bar => {
+        bar.style.height = intensity > 0.02 ? (4 + Math.random() * 16 * intensity) + 'px' : '4px';
+      });
+    }, 160);
+
+    /* ================= JSON EXPORT / IMPORT & SHORTCUTS ================= */
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'aura-sprint-backup.json';
+      a.click();
+    });
+
+    document.getElementById('importFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = JSON.parse(ev.target.result);
+          saveState();
+          renderKanban();
+          renderTimer();
+          updateClockAndRadar();
+        } catch {
+          alert('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('taskModal').classList.contains('open')) {
+        if (e.key === 'Escape') closeTaskModal();
+        if (e.key === 'Enter') saveTask();
+        return;
+      }
+      if (e.code === 'Space') {
+        e.preventDefault();
+        timerInterval ? pauseTimer() : startTimer();
+      } else if (e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        openTaskModal('backlog');
+      }
+    });
+
+    renderTimer();
+    renderKanban();
+  </script>
+</body>
+</html>
